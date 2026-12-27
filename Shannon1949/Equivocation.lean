@@ -276,8 +276,8 @@ theorem theorem9_message :
   rw [← sum_message_known, ← entropy_choice q w S]
   exact ⟨equivocation_pair_le .., equivocation_le_add ..⟩
 
-/-- The lower limits of Theorem 9 are attained "if all the systems go to completely different
-cryptogram spaces" (p. 688). -/
+/-- The lower limits of Theorem 9 are attained "if all the systems `R, S, ⋯, U` go to
+completely different cryptogram spaces" (p. 688). -/
 theorem theorem9_lower_attained (h : ∀ i j k k' m m', (S i).enc k m = (S j).enc k' m' → i = j) :
     (sum w S).keyEquivocation q = ∑ i, (w i).toReal * (S i).keyEquivocation q ∧
     (sum w S).messageEquivocation q = ∑ i, (w i).toReal * (S i).messageEquivocation q := by
@@ -293,7 +293,7 @@ theorem theorem9_lower_attained (h : ∀ i j k k' m m', (S i).enc k m = (S j).en
   rw [← sum_key_known, ← sum_message_known, hf]
   exact ⟨(equivocation_comp_right _ _ _ hinj).symm, (equivocation_comp_right _ _ _ hinj).symm⟩
 
-/-- The upper limit of Theorem 9 for the key is attained "in strongly ideal systems where the
+/-- The upper limit of Theorem 9 for the key is attained "in strongly ideal systems […] where the
 decomposition is into the simple transformations of the system" (p. 688): `hideal` says that the
 equivocation of the key is the entropy of the key. -/
 theorem theorem9_upper_attained_key (S : ι → SecrecySystem M Unit E)

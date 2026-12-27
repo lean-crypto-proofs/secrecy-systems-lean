@@ -2,6 +2,7 @@ name = "secrecy_systems"
 version = "0.1.0"
 description = "Shannon's 'Communication Theory of Secrecy Systems' (1949) in Lean 4"
 keywords = ["cryptography", "information-theory", "perfect-secrecy", "entropy"]
+homepage = "https://github.com/rodrigobnogueira/secrecy-systems-lean"
 license = "Apache-2.0"
 defaultTargets = ["Shannon1949"]
 
