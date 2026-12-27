@@ -17,6 +17,11 @@ System Technical Journal 28 (1949), pp. 656–715. Page numbers refer to that pa
    too, the theorem holds (`theorem2`). It also holds as stated when one key of `R` leaves every
    message as it is (`theorem2_of_id_mem`), as in the paper's usual examples, whose transformations
    form a group.
+
+   This error was reported first in cslib-frontier, by Brandon Weeks
+   ([pull request 21159](https://github.com/cslib-community/cslib-frontier/pull/21159), merged on
+   23 December 2026), with essentially the same counterexample. It was found here independently, a
+   few days later.
 2. **The proof of Theorem 2 does not show that the keys of the product are equally likely**, which is
    part of the definition of a pure cipher. They are (`Coset.conv_uniform`).
 3. **The Latin square characterization has no proof** (p. 681): perfect systems with as many keys as
@@ -59,6 +64,17 @@ Apart from Theorem 2, the theorems hold as the paper means them.
   treats by approximation, the worked example of section 13, and part III on practical secrecy.
 
 ## Related work
+
+[cslib-frontier](https://github.com/cslib-community/cslib-frontier/tree/main/CslibFrontier/Crypto/Protocols/PerfectSecrecy)
+has an earlier and broader formalization of much of the same paper, for encryption that may also be
+randomized: Theorems 1, 3, 5, 6, 8 and 9, the part of Theorem 4 about messages, the counterexample to
+Theorem 2, the Latin squares, the formula for the equivocation of the key, and bounds on spurious
+keys and the unicity distance. For Theorem 2 it proves the case where every transformation of one
+cipher commutes with every transformation of the other.
+
+As of 27 December 2026, these are not listed there: Theorem 2 for systems that commute with each
+other and with the inverse (`theorem2`, `theorem2_of_id_mem`), the part of Theorem 4 about keys, the
+cases where the bounds of Theorem 9 are attained, and Theorems 10 to 13.
 
 Perfect secrecy, the bound on the number of keys and the one-time pad are also in
 [cslib](https://github.com/leanprover/cslib),
