@@ -1,0 +1,24 @@
+name = "secrecy_systems"
+version = "0.1.0"
+description = "Shannon's 'Communication Theory of Secrecy Systems' (1949) in Lean 4"
+keywords = ["cryptography", "information-theory", "perfect-secrecy", "entropy"]
+license = "Apache-2.0"
+defaultTargets = ["Shannon1949"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+# As in the paper, messages, keys and cryptograms are finite throughout, even where a proof
+# would not need it.
+weak.linter.unusedFintypeInType = false
+weak.linter.unusedSectionVars = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Shannon1949"
